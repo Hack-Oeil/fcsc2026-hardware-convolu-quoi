@@ -55,7 +55,7 @@
                             <p>
 Les codes convolutifs sont fréquemment utilisés dans les standards de communication sans-fil: dans les réseaux mobiles, en Wi-Fi, mais aussi dans les transmissions spatiales. Avec un code convolutif, un message <code>m(x)</code> est multiplié bit à bit par deux polynomes définis <code>p1(x)</code> et <code>p2(x)</code>.
 <br /><br />
-Par exemple, en GSM (aussi appelé ‘réseau mobile de seconde génération’, ou 2G) deux sorties sont calculées: <code>c1(x) = m(x) <em> p1(x)</code> et <code>c2(x) = m(x) </em> p2(x)</code>. Le message transmis contient alternativement les bits de <code>c1(x)</code> et de <code>c2(x)</code>.
+Par exemple, en GSM (aussi appelé ‘réseau mobile de seconde génération’, ou 2G) deux sorties sont calculées: <code>c1(x) = m(x) * p1(x)</code> et <code>c2(x) = m(x) * p2(x)</code>. Le message transmis contient alternativement les bits de <code>c1(x)</code> et de <code>c2(x)</code>.
 <br /><br />
 Ici, vous avez un flag encodé par les polynômes <code>G0 = X^4 + X^3 + 1</code> et <code>G1 = X^4 + X^3 + X +1</code> définis dans la norme GSM. Arriverez-vous à retrouver le flag ?
                             </p>

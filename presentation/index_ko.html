@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head lang="ko">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Cyrhades의 CTF</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>챌린지 #615</h3>
+                            <h2 class="section-title">합성곱-뭐라고? (Convolu-quoi ?)</h2>
+                            <p>
+컨볼루션 코드(합성곱 부호)는 무선 통신 표준(모바일 네트워크, Wi-Fi, 우주 통신 등)에서 자주 사용됩니다. 컨볼루션 코드를 사용하면 메시지 <code>m(x)</code>가 정의된 두 다항식 <code>p1(x)</code> 및 <code>p2(x)</code>와 비트 단위로 곱해집니다.
+<br /><br />
+예를 들어, GSM('2세대 이동통신 네트워크' 또는 2G라고도 함)에서는 두 개의 출력이 계산됩니다: <code>c1(x) = m(x) * p1(x)</code> 및 <code>c2(x) = m(x) * p2(x)</code>. 전송된 메시지에는 <code>c1(x)</code>와 <code>c2(x)</code>의 비트가 번갈아 포함됩니다.
+<br /><br />
+여기에는 GSM 표준에 정의된 다항식 <code>G0 = X^4 + X^3 + 1</code> 및 <code>G1 = X^4 + X^3 + X +1</code>로 인코딩된 플래그가 있습니다. 플래그를 찾아낼 수 있습니까?
+                            </p>
+                            <h4>분석할 파일:</h4>
+                            <p>../files/convolu-quoi.go</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                공식 링크:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-convolu-quoi/">https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-convolu-quoi/</a>
+                                <br />
+                                작성자: ElyKar
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>학습</h3>
+                            <h2 class="section-title">문서 및 동영상</h2>
+                            <p class="section-subtitle">
+                                현재 제공되는 문서가 없습니다
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>도움말</h3>
+                            <h2 class="section-title">팁 및 힌트</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Discord
+                                    스레드</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="맨 위로 이동" title="페이지 상단으로 이동"></a>
+    </div>
+</body>
+
+</html>

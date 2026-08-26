@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head lang="th">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - CTF ของ Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>ความท้าทาย #615</h3>
+                            <h2 class="section-title">คอนโวลู-อะไรนะ? (Convolu-quoi ?)</h2>
+                            <p>
+รหัสคอนโวลูชัน (Convolutional codes) มักถูกใช้ในมาตรฐานการสื่อสารไร้สาย: ในเครือข่ายมือถือ, Wi-Fi, รวมถึงการสื่อสารในอวกาศ ด้วยรหัสคอนโวลูชัน ข้อความ <code>m(x)</code> จะถูกคูณแบบทีละบิตด้วยพหุนามที่กำหนดไว้สองตัวคือ <code>p1(x)</code> และ <code>p2(x)</code>
+<br /><br />
+ตัวอย่างเช่น ใน GSM (หรือที่เรียกว่า 'เครือข่ายมือถือยุคที่สอง' หรือ 2G) จะมีการคำนวณเอาต์พุตสองชุด: <code>c1(x) = m(x) * p1(x)</code> และ <code>c2(x) = m(x) * p2(x)</code> โดยข้อความที่ส่งจะสลับบิตของ <code>c1(x)</code> และ <code>c2(x)</code> สลับกันไป
+<br /><br />
+ที่นี่ คุณมีแฟล็กที่ถูกเข้ารหัสด้วยพหุนาม <code>G0 = X^4 + X^3 + 1</code> และ <code>G1 = X^4 + X^3 + X +1</code> ซึ่งกำหนดไว้ในมาตรฐาน GSM คุณจะสามารถกู้คืนแฟล็กได้หรือไม่?
+                            </p>
+                            <h4>ไฟล์ที่ต้องศึกษา:</h4>
+                            <p>../files/convolu-quoi.go</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                ลิงก์อย่างเป็นทางการ:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-convolu-quoi/">https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-convolu-quoi/</a>
+                                <br />
+                                ผู้เขียน: ElyKar
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>การเรียนรู้</h3>
+                            <h2 class="section-title">เอกสารและวิดีโอ</h2>
+                            <p class="section-subtitle">
+                                ยังไม่มีเอกสารในขณะนี้
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>ความช่วยเหลือ</h3>
+                            <h2 class="section-title">คำแนะนำและคำใบ้</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">กระทู้บน
+                                    Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="เลื่อนขึ้นด้านบน" title="เลื่อนกลับไปด้านบนสุด"></a>
+    </div>
+</body>
+
+</html>

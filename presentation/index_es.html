@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head lang="es">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Los CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Desafío #615</h3>
+                            <h2 class="section-title">¿Convolu-qué?</h2>
+                            <p>
+Los códigos convolucionales se utilizan con frecuencia en los estándares de comunicación inalámbrica: en redes móviles, en Wi-Fi, pero también en transmisiones espaciales. Con un código convolucional, un mensaje <code>m(x)</code> se multiplica bit a bit por dos polinomios definidos <code>p1(x)</code> y <code>p2(x)</code>.
+<br /><br />
+Por ejemplo, en GSM (también conocido como 'red móvil de segunda generación', o 2G) se calculan dos salidas: <code>c1(x) = m(x) * p1(x)</code> y <code>c2(x) = m(x) * p2(x)</code>. El mensaje transmitido contiene alternativamente los bits de <code>c1(x)</code> y de <code>c2(x)</code>.
+<br /><br />
+Aquí tienes una flag codificada por los polinomios <code>G0 = X^4 + X^3 + 1</code> y <code>G1 = X^4 + X^3 + X +1</code> definidos en el estándar GSM. ¿Lograrás recuperar la flag?
+                            </p>
+                            <h4>Archivo a estudiar:</h4>
+                            <p>../files/convolu-quoi.go</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Enlace oficial:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-convolu-quoi/">https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-convolu-quoi/</a>
+                                <br />
+                                Autor: ElyKar
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Aprendizaje</h3>
+                            <h2 class="section-title">Documentación y Videos</h2>
+                            <p class="section-subtitle">
+                                No hay documentación por el momento
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Ayuda</h3>
+                            <h2 class="section-title">Consejos y pistas</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Hilo
+                                    en Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Volver arriba" title="Volver arriba"></a>
+    </div>
+</body>
+
+</html>
