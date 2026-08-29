@@ -1,4 +1,4 @@
-# FCSC 2025 Convolu-quoi ?
+# FCSC 2026 Convolu-quoi ?
 
 Les codes convolutifs sont fréquemment utilisés dans les standards de communication sans-fil: dans les réseaux mobiles, en Wi-Fi, mais aussi dans les transmissions spatiales. Avec un code convolutif, un message `m(x)` est multiplié bit à bit par deux polynomes définis `p1(x)` et `p2(x)`.
 
